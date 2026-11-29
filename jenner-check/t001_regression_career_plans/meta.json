@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_regression_career_plans",
+  "source_file": "AllStudents - Regression Analysis 1.sas",
+  "source_blob_sha": "545035bb6d51f4c67aae306018c4b5059eda1587",
+  "source_commit": "dec1e993bfb14631fb5b3792c9e235d2ba85bdbb",
+  "notes": "Stepwise logistic models of career plan on the six advisor/department ratings, by university and in total, plus the correlation matrices and the time-in-program model. The two xlsx proc imports are replaced by 60 mock rows per file, the cd/x statement is dropped, and the two PROC REG VIF steps are omitted; every other statement is the author's own."
+}

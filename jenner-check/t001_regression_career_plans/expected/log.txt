@@ -1,0 +1,631 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          * Andrea Stancescu;
+4          * St 499;
+5          * logistic regression to determine variable importance on career plan (academia vs other);
+6
+7
+8          libname ST499 ".";
+NOTE: Library ST499 assigned path=..
+9
+10         /* mock survey rows standing in for the two .xlsx files read by proc import */
+11         data ST499.EntryNums;
+12           length career_plans $40 University $8 Department $12;
+13           input career_plans $char40. University $ Department $ Cohort TimeinProgram Satisfied_w_feedback_from_adviso Advisor_respects_my_opinions I_feel_safe_voicing_feelings_to Rate_relationship_with_my_adviso Department_is_welcoming Department_emphasizes_the_import;
+14           datalines;
+75           ;
+76         run;
+NOTE: DATA ST499.ENTRYNUMS
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set ST499.ENTRYNUMS has 60 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77         data ST499.ExitNums;
+78           length career_plans $40 University $8 Department $12;
+79           input career_plans $char40. University $ Department $ Cohort TimeinProgram Satisfied_w_feedback_from_adviso Advisor_respects_my_opinions I_feel_safe_voicing_feelings_to Rate_relationship_with_my_adviso Department_is_welcoming Department_emphasizes_the_import;
+80           datalines;
+141          ;
+142        run;
+NOTE: DATA ST499.EXITNUMS
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set ST499.EXITNUMS has 60 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+143
+144
+145        ods trace on;
+146        ods pdf file='AllStudentsAnalysis.pdf';
+147
+148
+149        ods pdf exclude all;
+150
+151        *import both of the excel files;
+152
+153        data st499.EntryNums(rename=(Satisfied_w_feedback_from_adviso = advfeed
+154                                    Advisor_respects_my_opinions = advopn
+155                                    I_feel_safe_voicing_feelings_to = advfeel
+156                                    Rate_relationship_with_my_adviso = advrel
+157                                    Department_is_welcoming = depwelc
+158                                    Department_emphasizes_the_import = depdiv));
+159          set st499.EntryNums;
+160          if career_plans in ('Job in academia', 'Postdoc then job in academia') then career_plans='Academia';
+161          if career_plans in ('Job in industry or govt', 'Postdoc then job in industry or govt') then career_plans='Industry/Govt';
+162          if career_plans in ('Job in industry then in academia', 'Other') then career_plans='Other';
+163        run;
+NOTE: DATA ST499.ENTRYNUMS
+
+
+NOTE: There were 60 observations read from the data set ST499.ENTRYNUMS.
+NOTE: The data set ST499.ENTRYNUMS has 60 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164
+165
+166
+167
+168        data st499.ExitNums(rename=(Satisfied_w_feedback_from_adviso = advfeed
+169                                    Advisor_respects_my_opinions = advopn
+170                                    I_feel_safe_voicing_feelings_to = advfeel
+171                                    Rate_relationship_with_my_adviso = advrel
+172                                    Department_is_welcoming = depwelc
+173                                    Department_emphasizes_the_import = depdiv));
+174          set st499.ExitNums;
+175          if career_plans in ('Job in academia', 'Postdoc then job in academia') then career_plans='Academia';
+176          if career_plans in ('Job in industry or govt', 'Postdoc then job in industry or govt') then career_plans='Industry/Govt';
+177          if career_plans in ('Job in industry then in academia', 'Other') then career_plans='Other';
+178        run;
+NOTE: DATA ST499.EXITNUMS
+
+
+NOTE: There were 60 observations read from the data set ST499.EXITNUMS.
+NOTE: The data set ST499.EXITNUMS has 60 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+179
+180
+181
+182
+183
+184
+185        data st499.EntryNums;
+186          set st499.EntryNums;
+187          if career_plans = 'Academia' then career_plans=1;
+188          if career_plans = 'Industry/Govt' then career_plans=0;
+189          if career_plans = 'Other' then career_plans=0;
+190        run;
+NOTE: DATA ST499.ENTRYNUMS
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      187:50   188:55   189:47
+
+NOTE: There were 60 observations read from the data set ST499.ENTRYNUMS.
+NOTE: The data set ST499.ENTRYNUMS has 60 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+191
+192
+193
+194        data st499.ExitNums;
+195          set st499.ExitNums;
+196          if career_plans = 'Academia' then career_plans=1;
+197          if career_plans = 'Industry/Govt' then career_plans=0;
+198          if career_plans = 'Other' then career_plans=0;
+199        run;
+NOTE: DATA ST499.EXITNUMS
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      196:50   197:55   198:47
+
+NOTE: There were 60 observations read from the data set ST499.EXITNUMS.
+NOTE: The data set ST499.EXITNUMS has 60 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+200
+201
+202
+203
+204
+205        ods pdf exclude none;
+206
+207
+208
+209
+210
+211
+212
+213        *ANALYSIS;
+214        *run logistic regression;
+215
+216        title 'Entry Career Plan Logistic Regression - All Students';
+217        title2 'Find most significant variable to predict career plan at entrance';
+218        proc logistic data=ST499.EntryNums descending;
+219          model Career_plans(event= '1') = advfeed
+220                                            advopn
+221                                            advfeel
+222                                            advrel
+223                                            depwelc
+224                                            depdiv/ selection=stepwise expb stb lackfit;
+225          output out = ST499.EntryNumsLogistic p=new;
+226          store entyrynums_logistic;
+227        run;
+NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.ENTRYNUMSLOGISTIC written with 60 observations.
+228        title;
+229
+230
+231
+232        title 'Exit Career Plan Logistic Regression - All Students';
+233        title2 'Find most significant variable to predict career plan at exit';
+234        proc logistic data=ST499.ExitNums descending;
+235          model Career_plans(event= '1') = advfeed
+236                                            advopn
+237                                            advfeel
+238                                            advrel
+239                                            depwelc
+240                                            depdiv/ selection=stepwise expb stb lackfit;
+241          output out = ST499.ExitNumsLogistic p=new;
+242          store exitnums_logistic;
+243        run;
+NOTE: PROC LOGISTIC data=ST499.EXITNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.EXITNUMSLOGISTIC written with 60 observations.
+244        title;
+245
+246
+247
+248
+249
+250        *logistic regression by university;
+251
+252
+253        *NCSU;
+254        title 'Entry Career Plan Logistic Regression - NCSU Students';
+255        title2 'Find most significant variable to predict career plan at entrance';
+256        proc logistic data=ST499.EntryNums descending;
+257          where University="NCSU";
+258          model Career_plans(event= '1') = advfeed
+259                                            advopn
+260                                            advfeel
+261                                            advrel
+262                                            depwelc
+263                                            depdiv/ selection=stepwise expb stb lackfit;
+264          output out = ST499.EntryNumsLogistic p=new;
+265          store entyrynums_logistic;
+266        run;
+NOTE: PROC DELETE datasets=entyrynums_logistic
+
+NOTE: Deleting WORK.ENTYRYNUMS_LOGISTIC (memtype=DATA).
+NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.ENTRYNUMSLOGISTIC written with 33 observations.
+267        title;
+268
+269
+270        title 'Exit Career Plan Logistic Regression - NCSU Students ';
+271        title2 'Find most significant variable to predict career plan at exit';
+272        proc logistic data=ST499.ExitNums descending;
+273          where University = "NCSU";
+274          model Career_plans(event= '1') = advfeed
+275                                            advopn
+276                                            advfeel
+277                                            advrel
+278                                            depwelc
+279                                            depdiv/ selection=stepwise expb stb lackfit;
+280          output out = ST499.ExitNumsLogistic p=new;
+281          store exitnums_logistic;
+282        run;
+NOTE: PROC DELETE datasets=exitnums_logistic
+
+NOTE: Deleting WORK.EXITNUMS_LOGISTIC (memtype=DATA).
+NOTE: PROC LOGISTIC data=ST499.EXITNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.EXITNUMSLOGISTIC written with 29 observations.
+283        title;
+284
+285
+286
+287
+288
+289        * UNCC;
+290        title 'Entry Career Plan Logistic Regression - UNCC Students';
+291        title2 'Find most significant variable to predict career plan at entrance';
+292        proc logistic data=ST499.EntryNums descending;
+293          where University="UNCC";
+294          model Career_plans(event= '1') = advfeed
+295                                            advopn
+296                                            advfeel
+297                                            advrel
+298                                            depwelc
+299                                            depdiv/ selection=stepwise expb stb lackfit;
+300          output out = ST499.EntryNumsLogistic p=new;
+301          store entyrynums_logistic;
+302        run;
+NOTE: PROC DELETE datasets=entyrynums_logistic
+
+NOTE: Deleting WORK.ENTYRYNUMS_LOGISTIC (memtype=DATA).
+NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS
+
+NOTE: No observations were selected from data set ST499.ENTRYNUMS.
+303        title;
+304
+305
+306        title 'Exit Career Plan Logistic Regression - UNCC Students';
+307        title2 'Find most significant variable to predict career plan at exit';
+308        proc logistic data=ST499.ExitNums descending;
+309          where University = "UNCC";
+310          model Career_plans(event= '1') = advfeed
+311                                            advopn
+312                                            advfeel
+313                                            advrel
+314                                            depwelc
+315                                            depdiv/ selection=stepwise expb stb lackfit;
+316          output out = ST499.ExitNumsLogistic p=new;
+317          store exitnums_logistic;
+318        run;
+NOTE: PROC DELETE datasets=exitnums_logistic
+
+NOTE: Deleting WORK.EXITNUMS_LOGISTIC (memtype=DATA).
+NOTE: PROC LOGISTIC data=ST499.EXITNUMS
+
+NOTE: No observations were selected from data set ST499.EXITNUMS.
+319        title;
+320
+321
+322
+323        *NCA&T;
+324        title 'Entry Career Plan Logistic Regression - NCA&T Students';
+325        title2 'Find most significant variable to predict career plan at entrance';
+326        proc logistic data=ST499.EntryNums descending;
+327          where University = 'NCA&T';
+328          model Career_plans(event= '1') = advfeed
+329                                            advopn
+330                                            advfeel
+331                                            advrel
+332                                            depwelc
+333                                            depdiv/ selection=stepwise expb stb lackfit;
+334          output out = ST499.EntryNumsLogistic p=new;
+335          store entyrynums_logistic;
+336        run;
+NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS
+
+NOTE: No observations were selected from data set ST499.ENTRYNUMS.
+337        title;
+338
+339
+340        title 'Exit Career Plan Logistic Regression - NCA&T Students';
+341        title2 'Find most significant variable to predict career plan at exit';
+342        proc logistic data=ST499.ExitNums descending;
+343          where University = 'NCA&T';
+344          model Career_plans(event= '1') = advfeed
+345                                            advopn
+346                                            advfeel
+347                                            advrel
+348                                            depwelc
+349                                            depdiv/ selection=stepwise expb stb lackfit;
+350          output out = ST499.ExitNumsLogistic p=new;
+351          store exitnums_logistic;
+352        run;
+NOTE: PROC LOGISTIC data=ST499.EXITNUMS
+
+NOTE: No observations were selected from data set ST499.EXITNUMS.
+353        title;
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369        *CONTINGENCY TABLES - check for covariance & multicollinearity among inputs / predictors;
+370
+371        *from the output we see that all 6 predictors have VIF < 10;
+372
+373
+374        *from the output we see that all 6 predictors have VIF < 10;
+375
+376
+377        * let's create a correlation matrix to find all pairwise correlations between the 6 predictors;
+378        * if the correlation is close to +1 or -1 then we know that those 2 vars have a high cov / are highly correlated;
+379        * this will result in some multi collinearity as we are seeing in the logistic regression models;
+380        title 'correlation matrix for entry data predictors';
+381        proc corr data=ST499.EntryNums;
+382            var advfeed
+383                advopn
+384                advfeel
+385                advrel
+386                depwelc
+387                depdiv;
+388        run;
+NOTE: PROC CORR data=ST499.ENTRYNUMS
+
+Output Added:
+-------------
+Name:       VarInformation
+Label:      VarInformation
+Path:       Corr.VarInformation
+-------------
+Output Added:
+-------------
+Name:       SimpleStats
+Label:      Simple Statistics
+Path:       Corr.SimpleStats
+-------------
+Output Added:
+-------------
+Name:       PearsonCorr
+Label:      Pearson Correlation Coefficients
+Path:       Corr.PearsonCorr
+-------------
+389        title;
+390
+391        title 'correlation matrix for exit data predictors';
+392        proc corr data=ST499.ExitNums;
+393            var advfeed
+394                advopn
+395                advfeel
+396                advrel
+397                depwelc
+398                depdiv;
+399        run;
+NOTE: PROC CORR data=ST499.EXITNUMS
+
+Output Added:
+-------------
+Name:       VarInformation
+Label:      VarInformation
+Path:       Corr.VarInformation
+-------------
+Output Added:
+-------------
+Name:       SimpleStats
+Label:      Simple Statistics
+Path:       Corr.SimpleStats
+-------------
+Output Added:
+-------------
+Name:       PearsonCorr
+Label:      Pearson Correlation Coefficients
+Path:       Corr.PearsonCorr
+-------------
+400        title;
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418        *ANALYSIS pt 2;
+419        *let's re-run  the logistic regression with only 2 predictors instead of the 6 highly correlated predictors ;
+420
+421        title 'Entry Career Plan Logistic Regression - All Universities';
+422        title2 'Find most significant variable to predict career plan at entrance';
+423        proc logistic data=ST499.EntryNums descending plots=EFFECT plots=ROC;
+424          model Career_plans(event= '1') = advrel
+425                                            depdiv/ selection=stepwise expb stb lackfit;
+426          output out = ST499.EntryNumsLogistic p=yhat;
+427          store entyrynums_logistic;
+428        run;
+NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.ENTRYNUMSLOGISTIC written with 60 observations.
+NOTE: ODS plot written: ./ods_output/logistic_roccurve.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots1.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+429        title;
+430
+431        proc gplot data=ST499.EntryNumsLogistic ; /*generates logistic curve*/
+432          plot yhat*Career_plans;
+433        run;
+434
+435        proc plm restore=entyrynums_logistic;
+NOTE: PROC GPLOT data=ST499.ENTRYNUMSLOGISTIC
+
+436           effectplot;
+437        run;
+NOTE: PROC PLM restore=WORK.ENTYRYNUMS_LOGISTIC
+
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+438
+439
+440
+441
+442        title 'Exit Career Plan Logistic Regression - All Universities';
+443        title2 'Find most significant variable to predict career plan at exit';
+444        proc logistic data=ST499.ExitNums descending plots=EFFECT plots=ROC;
+445          model Career_plans(event= '1') = advrel
+446                                            depdiv/ selection=stepwise expb stb lackfit;
+447          output out = ST499.ExitNumsLogistic p=yhat;
+448          store exitnums_logistic;
+449        run;
+NOTE: PROC LOGISTIC data=ST499.EXITNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.EXITNUMSLOGISTIC written with 60 observations.
+NOTE: ODS plot written: ./ods_output/logistic_roccurve1.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots2.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots3.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+450        title;
+451
+452        proc plm restore=exitnums_logistic;
+453           effectplot;
+454        run;
+NOTE: PROC PLM restore=WORK.EXITNUMS_LOGISTIC
+
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+455
+456
+457
+458
+459
+460
+461        * let's run the logistic regression to see how career plan relates to the time in program;
+462
+463        title 'Entry Career vs TimeInProgram - All Universities';
+464        title2 'Find relationship between career plan and time in program at entrance';
+465        proc logistic data=ST499.EntryNums descending plots=EFFECT plots=ROC;
+466          class timeinprogram;
+467          model Career_plans = TimeinProgram / selection=stepwise expb stb lackfit;
+468          output out = ST499.EntryNumsTime p=yhat;
+469          store entyrynums_time;
+470        run;
+NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.ENTRYNUMSTIME written with 60 observations.
+NOTE: ODS plot written: ./ods_output/logistic_roccurve2.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots4.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots5.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+471        title;
+472
+473        proc plm restore=entyrynums_time;
+474           effectplot;
+475        run;
+NOTE: PROC PLM restore=WORK.ENTYRYNUMS_TIME
+
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+476
+477
+478
+479
+480        title 'Exit Career Plan vs TimeInProgram - All Universities';
+481        title2 'Find relationship between career plan and time in program at exit';
+482        proc logistic data=ST499.ExitNums descending plots=EFFECT plots=ROC;
+483          class timeinprogram;
+484          model Career_plans = TimeinProgram / selection=stepwise expb stb lackfit;
+485          output out = ST499.ExitNumsTime p=yhat;
+486          store exitnums_time;
+487        run;
+NOTE: PROC LOGISTIC data=ST499.EXITNUMS
+
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Analysis of Maximum Likelihood Estimates
+Path:       Logistic.ParameterEstimates
+-------------
+NOTE: Output dataset ST499.EXITNUMSTIME written with 60 observations.
+NOTE: ODS plot written: ./ods_output/logistic_roccurve3.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots6.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots7.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+488        title;
+489
+490        proc plm restore=exitnums_time;
+491           effectplot;
+492        run;
+NOTE: PROC PLM restore=WORK.EXITNUMS_TIME
+
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_cffbba4ab0e94e3dbb8ce95cb1439562/AllStudentsAnalysis.pdf.
+519        ods trace off;
+520        quit;
+NOTE: ODS plot written: ./ods_output/gplot_basic.svg
+NOTE: ODS plot written: ./ods_output/contourfitplot.svg
+NOTE: ODS plot written: ./ods_output/contourfitplot1.svg
+NOTE: ODS plot written: ./ods_output/interactionplot.svg
+NOTE: ODS plot written: ./ods_output/interactionplot1.svg

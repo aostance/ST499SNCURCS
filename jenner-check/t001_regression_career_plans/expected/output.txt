@@ -1,0 +1,711 @@
+                                  Entry Career Plan Logistic Regression - All Students                                 1
+                                                                                   10:36 Sunday, November 29, 2026
+                           Find most significant variable to predict career plan at entrance
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.ENTRYNUMS 
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          19
+                                                  2  0                          41
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 74.920
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                9.9012         6      0.1289
+
+                                             Step 1. Effect advopn entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                76.920                    74.819
+                                  SC                 79.014                    79.007
+                                  -2 Log L           74.920                    70.819
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      4.1012         1      0.0429
+                                   Score                 3.9573         1      0.0467
+                                   Wald                  3.7595         1      0.0525
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                6.3030         5      0.2778
+
+                                           Step 2. Effect advopn is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 74.920
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                9.9012         6      0.1289
+
+      NOTE: Model building terminates because the last effect entered is removed by the Wald statistic criterion.
+
+                                             Summary of Stepwise Selection                                  
+
+                            Effect
+                Step  Entered   Removed         DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+            --------  --------  --------  --------  ---------  ----------------  ---------------  ----------
+                   1  advopn                     1          1            3.9573                       0.0467
+                   2            advopn           1          0                             3.7595      0.0525
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.7691          0.2775           7.6805      0.0056     0.463
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    779  c             0.500
+
+                                  Exit Career Plan Logistic Regression - All Students                                  2
+                                                                                   10:36 Sunday, November 29, 2026
+                             Find most significant variable to predict career plan at exit
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.EXITNUMS  
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          23
+                                                  2  0                          37
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 79.881
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                6.8381         6      0.3361
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.4754          0.2655           3.2058      0.0734     0.622
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    851  c             0.500
+
+                                 Entry Career Plan Logistic Regression - NCSU Students                                 3
+                                                                                   10:36 Sunday, November 29, 2026
+                           Find most significant variable to predict career plan at entrance
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.ENTRYNUMS 
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        33
+                                         Number of Observations Used        33
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                           9
+                                                  2  0                          24
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 38.673
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                8.3447         6      0.2139
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.9808          0.3909           6.2969      0.0121     0.375
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    216  c             0.500
+
+                                 Exit Career Plan Logistic Regression - NCSU Students                                  4
+                                                                                   10:36 Sunday, November 29, 2026
+                             Find most significant variable to predict career plan at exit
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.EXITNUMS  
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        29
+                                         Number of Observations Used        29
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          13
+                                                  2  0                          16
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 39.892
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                6.1506         6      0.4065
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.2076          0.3734           0.3092      0.5782     0.812
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    208  c             0.500
+
+                                      correlation matrix for entry data predictors                                     5
+                                                                                   10:36 Sunday, November 29, 2026
+
+                                                   The CORR Procedure
+
+                           6  Variables:  advfeed  advopn   advfeel  advrel   depwelc  depdiv
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     advfeed         60     3.43333     1.19840   206.00000     1.00000     5.00000
+                     advopn          60     3.40000     1.18178   204.00000     1.00000     5.00000
+                     advfeel         60     3.41667     1.16868   205.00000     1.00000     5.00000
+                     advrel          60     3.41667     1.34406   205.00000     1.00000     5.00000
+                     depwelc         60     3.41667     1.09377   205.00000     1.00000     5.00000
+                     depdiv          60     3.45000     1.18501   207.00000     1.00000     5.00000
+
+
+                                       Pearson Correlation Coefficients, N = 60
+                                              Prob > |r| under H0: Rho=0
+
+                            advfeed        advopn       advfeel        advrel       depwelc        depdiv
+
+              advfeed       1.00000       0.58163       0.63131       0.68573       0.71334       0.73162
+                                           <.0001        <.0001        <.0001        <.0001        <.0001
+
+              advopn        0.58163       1.00000       0.60133       0.69359       0.64251       0.61967
+                             <.0001                      <.0001        <.0001        <.0001        <.0001
+
+              advfeel       0.63131       0.60133       1.00000       0.69687       0.76352       0.63335
+                             <.0001        <.0001                      <.0001        <.0001        <.0001
+
+              advrel        0.68573       0.69359       0.69687       1.00000       0.74460       0.63584
+                             <.0001        <.0001        <.0001                      <.0001        <.0001
+
+              depwelc       0.71334       0.64251       0.76352       0.74460       1.00000       0.68980
+                             <.0001        <.0001        <.0001        <.0001                      <.0001
+
+              depdiv        0.73162       0.61967       0.63335       0.63584       0.68980       1.00000
+                             <.0001        <.0001        <.0001        <.0001        <.0001
+                                      correlation matrix for exit data predictors                                      6
+                                                                                   10:36 Sunday, November 29, 2026
+
+                                                   The CORR Procedure
+
+                           6  Variables:  advfeed  advopn   advfeel  advrel   depwelc  depdiv
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     advfeed         60     3.21667     1.34154   193.00000     1.00000     5.00000
+                     advopn          60     3.38333     1.29001   203.00000     1.00000     5.00000
+                     advfeel         60     3.26667     1.24692   196.00000     1.00000     5.00000
+                     advrel          60     3.40000     1.15274   204.00000     1.00000     5.00000
+                     depwelc         60     3.40000     1.22405   204.00000     1.00000     5.00000
+                     depdiv          60     3.25000     1.22992   195.00000     1.00000     5.00000
+
+
+                                       Pearson Correlation Coefficients, N = 60
+                                              Prob > |r| under H0: Rho=0
+
+                            advfeed        advopn       advfeel        advrel       depwelc        depdiv
+
+              advfeed       1.00000       0.62697       0.76533       0.76501       0.78237       0.67540
+                                           <.0001        <.0001        <.0001        <.0001        <.0001
+
+              advopn        0.62697       1.00000       0.68350       0.68159       0.69555       0.70772
+                             <.0001                      <.0001        <.0001        <.0001        <.0001
+
+              advfeel       0.76533       0.68350       1.00000       0.66741       0.73958       0.68521
+                             <.0001        <.0001                      <.0001        <.0001        <.0001
+
+              advrel        0.76501       0.68159       0.66741       1.00000       0.79760       0.66946
+                             <.0001        <.0001        <.0001                      <.0001        <.0001
+
+              depwelc       0.78237       0.69555       0.73958       0.79760       1.00000       0.70927
+                             <.0001        <.0001        <.0001        <.0001                      <.0001
+
+              depdiv        0.67540       0.70772       0.68521       0.66946       0.70927       1.00000
+                             <.0001        <.0001        <.0001        <.0001        <.0001
+                                Entry Career Plan Logistic Regression - All Universities                               7
+                                                                                   10:36 Sunday, November 29, 2026
+                           Find most significant variable to predict career plan at entrance
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.ENTRYNUMS 
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          19
+                                                  2  0                          41
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 74.920
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                3.8299         2      0.1474
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.7691          0.2775           7.6805      0.0056     0.463
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    779  c             0.500
+
+                                                   The Jenner System               10:36 Sunday, November 29, 2026     8
+
+PROC GPLOT Output
+Data: ST499.ENTRYNUMSLOGISTIC
+
+Variables: career_plans, University, Department, Cohort, TimeinProgram, advfeed, advopn, advfeel, advrel, depwelc, depdiv, _LEVEL_, yhat
+
+career_plans  University  Department      Cohort  TimeinProgram     advfeed      advopn     advfeel      advrel     depwelc      depdiv     _LEVEL_        yhat
+------------  ----------  ----------  ----------  -------------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------
+                               0        NCSU       Stats           2              1           4           2           2           2           3           4           1  0.3166666667
+                               0         UNC        Math           1              1           2           1           3           2           2           2           1  0.3166666667
+                               0        NCSU       Stats           1              1           3           2           3           4           4           4           1  0.3166666667
+                               0        NCSU        Math           2              3           5           5           3           5           4           5           1  0.3166666667
+                               0         UNC     Biostat           2              3           5           5           3           5           3           4           1  0.3166666667
+                               1         UNC     Biostat           2              2           5           4           5           5           5           5           1  0.3166666667
+                               0        NCSU       Stats           2              3           5           5           4           4           4           4           1  0.3166666667
+                               0         UNC       Stats           1              3           4           3           5           5           5           3           1  0.3166666667
+                               0         UNC     Biostat           1              1           1           2           2           1           3           2           1  0.3166666667
+                               0         UNC       Stats           1              3           5           4           5           5           5           5           1  0.3166666667
+                               0        NCSU       Stats           2              3           2           2           2           2           2           3           1  0.3166666667
+                               0        NCSU     Biostat           1              4           1           3           2           2           2           1           1  0.3166666667
+                               0         UNC       Stats           2              4           3           2           1           1           2           2           1  0.3166666667
+                               0        NCSU       Stats           1              1           2           2           3           2           3           2           1  0.3166666667
+                               0         UNC       Stats           1              3           4           3           3           3           3           3           1  0.3166666667
+                               0         UNC        Math           2              1           5           4           5           5           5           4           1  0.3166666667
+                               0         UNC        Math           1              3           2           1           3           1           2           3           1  0.3166666667
+                               0        NCSU        Math           2              2           4           2           3           3           3           2           1  0.3166666667
+                               0        NCSU     Biostat           2              1           4           2           4           3           4           4           1  0.3166666667
+                               0        NCSU       Stats           2              3           3           5           3           4           3           4           1  0.3166666667
+                               1        NCSU     Biostat           1              1           3           4           3           4           3           3           1  0.3166666667
+                               0        NCSU       Stats           1              3           2           1           2           3           2           1           1  0.3166666667
+                               1        NCSU        Math           2              2           3           3           4           4           2           3           1  0.3166666667
+                               0        NCSU       Stats           1              3           3           3           2           2           2           2           1  0.3166666667
+                               0         UNC     Biostat           2              2           2           4           3           3           3           4           1  0.3166666667
+                               1        NCSU     Biostat           1              3           4           3           3           5           4           4           1  0.3166666667
+                               0        NCSU        Math           1              2           2           3           4           4           3           4           1  0.3166666667
+                               1        NCSU        Math           1              1           2           2           3           1           2           1           1  0.3166666667
+                               0        NCSU       Stats           1              3           5           5           5           5           5           5           1  0.3166666667
+                               0        NCSU     Biostat           1              4           4           3           3           5           4           5           1  0.3166666667
+                               1        NCSU        Math           2              1           5           5           5           5           4           4           1  0.3166666667
+                               0         UNC     Biostat           1              3           4           5           4           5           5           4           1  0.3166666667
+                               1         UNC     Biostat           1              3           4           3           4           5           3           3           1  0.3166666667
+                               1         UNC        Math           1              1           2           3           2           3           2           3           1  0.3166666667
+                               1         UNC     Biostat           1              3           5           5           5           5           5           5           1  0.3166666667
+                               0        NCSU     Biostat           1              3           4           5           5           5           5           5           1  0.3166666667
+                               1         UNC       Stats           1              1           4           4           5           4           4           5           1  0.3166666667
+                               0         UNC       Stats           1              4           4           4           3           2           4           4           1  0.3166666667
+                               0        NCSU       Stats           1              3           5           4           5           4           5           4           1  0.3166666667
+                               1         UNC     Biostat           2              3           5           4           4           4           4           4           1  0.3166666667
+                               0        NCSU        Math           2              3           4           3           4           3           3           4           1  0.3166666667
+                               1        NCSU       Stats           2              2           4           5           5           5           5           5           1  0.3166666667
+                               0        NCSU     Biostat           1              1           3           5           4           3           4           3           1  0.3166666667
+                               1         UNC     Biostat           1              1           5           5           4           5           5           5           1  0.3166666667
+                               1         UNC       Stats           2              4           3           3           1           2           2           4           1  0.3166666667
+                               1        NCSU        Math           2              3           4           5           5           5           3           4           1  0.3166666667
+                               0         UNC     Biostat           2              4           3           4           4           3           4           5           1  0.3166666667
+                               1         UNC       Stats           1              4           5           5           5           5           5           4           1  0.3166666667
+                               1         UNC       Stats           1              2           3           3           3           2           2           3           1  0.3166666667
+                               0        NCSU       Stats           2              2           5           4           5           5           5           5           1  0.3166666667
+                               0        NCSU     Biostat           2              1           3           2           2           1           1           3           1  0.3166666667
+                               0         UNC       Stats           1              3           2           3           3           3           3           2           1  0.3166666667
+                               0        NCSU     Biostat           2              1           2           3           3           3           3           3           1  0.3166666667
+                               0        NCSU     Biostat           2              4           3           2           1           3           3           2           1  0.3166666667
+                               0         UNC     Biostat           1              2           2           3           2           3           3           1           1  0.3166666667
+                               1        NCSU     Biostat           2              2           2           4           2           3           3           2           1  0.3166666667
+                               0        NCSU        Math           1              1           2           4           4           3           3           3           1  0.3166666667
+                               0         UNC        Math           2              3           4           3           3           2           3           4           1  0.3166666667
+                               0         UNC       Stats           2              4           4           3           4           2           4           4           1  0.3166666667
+                               1        NCSU       Stats           2              2           2           3           3           2           3           2           1  0.3166666667
+
+Cohort: N=60, Min=1, Max=2, Mean=1.4667, Sum=88
+TimeinProgram: N=60, Min=1, Max=4, Mean=2.4000, Sum=144
+advfeed: N=60, Min=1, Max=5, Mean=3.4333, Sum=206
+advopn: N=60, Min=1, Max=5, Mean=3.4000, Sum=204
+advfeel: N=60, Min=1, Max=5, Mean=3.4167, Sum=205
+advrel: N=60, Min=1, Max=5, Mean=3.4167, Sum=205
+depwelc: N=60, Min=1, Max=5, Mean=3.4167, Sum=205
+depdiv: N=60, Min=1, Max=5, Mean=3.4500, Sum=207
+yhat: N=60, Min=0.31666666666666665, Max=0.31666666666666665, Mean=0.3167, Sum=18.99999999999999
+                                                   The Jenner System               10:36 Sunday, November 29, 2026     9
+
+
+                                                   The PLM Procedure
+
+  Restored Item Store: WORK.ENTYRYNUMS_LOGISTIC
+
+  Created By:          PROC LOGISTIC
+  Model Effects:       Intercept advrel depdiv
+
+                                Exit Career Plan Logistic Regression - All Universities                               10
+                                                                                   10:36 Sunday, November 29, 2026
+                             Find most significant variable to predict career plan at exit
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.EXITNUMS  
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          23
+                                                  2  0                          37
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 79.881
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                2.8089         2      0.2455
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.4754          0.2655           3.2058      0.0734     0.622
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    851  c             0.500
+
+                                                   The Jenner System               10:36 Sunday, November 29, 2026    11
+
+
+                                                   The PLM Procedure
+
+  Restored Item Store: WORK.EXITNUMS_LOGISTIC
+
+  Created By:          PROC LOGISTIC
+  Model Effects:       Intercept advrel depdiv
+
+                                    Entry Career vs TimeInProgram - All Universities                                  12
+                                                                                   10:36 Sunday, November 29, 2026
+                         Find relationship between career plan and time in program at entrance
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.ENTRYNUMS 
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          19
+                                                  2  0                          41
+
+                                                Class Level Information               
+
+                                                                Design Variables
+                                 Class          Value                                 
+                                 -------------  --------  --------  --------  --------
+                                 TimeinProgram  1                1         0         0
+                                                2                0         1         0
+                                                3                0         0         1
+                                                4               -1        -1        -1
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 74.920
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                4.1828         3      0.2424
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.7691          0.2775           7.6805      0.0056     0.463
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    779  c             0.500
+
+                                                   The Jenner System               10:36 Sunday, November 29, 2026    13
+
+
+                                                   The PLM Procedure
+
+  Restored Item Store: WORK.ENTYRYNUMS_TIME
+
+  Created By:          PROC LOGISTIC
+  Class Variables:     TimeinProgram
+  Model Effects:       Intercept timeinprogram
+
+
+               Class Level Information
+
+  Class                Levels    Values
+  timeinprogram             4    1 2 3 4
+
+                                  Exit Career Plan vs TimeInProgram - All Universities                                14
+                                                                                   10:36 Sunday, November 29, 2026
+                           Find relationship between career plan and time in program at exit
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   ST499.EXITNUMS  
+                                      Response Variable          career_plans    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is career_plans='1'   
+
+                                      Ordered Value  career_plans  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  1                          23
+                                                  2  0                          37
+
+                                                Class Level Information               
+
+                                                                Design Variables
+                                 Class          Value                                 
+                                 -------------  --------  --------  --------  --------
+                                 TimeinProgram  1                1         0         0
+                                                2                0         1         0
+                                                3                0         0         1
+                                                4               -1        -1        -1
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 79.881
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                0.0427         3      0.9977
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.4754          0.2655           3.2058      0.0734     0.622
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    851  c             0.500
+
+                                                   The Jenner System               10:36 Sunday, November 29, 2026    15
+
+
+                                                   The PLM Procedure
+
+  Restored Item Store: WORK.EXITNUMS_TIME
+
+  Created By:          PROC LOGISTIC
+  Class Variables:     TimeinProgram
+  Model Effects:       Intercept timeinprogram
+
+
+               Class Level Information
+
+  Class                Levels    Values
+  timeinprogram             4    1 2 3 4
+
