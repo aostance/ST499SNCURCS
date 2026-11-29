@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-11-29T10:36:07.423645Z",
+  "_captured_run_id": "r_cffbba4ab0e94e3dbb8ce95cb1439562",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC LOGISTIC data=ST499.ENTRYNUMS",
+    "NOTE: Output dataset ST499.ENTRYNUMSLOGISTIC written with 60 observations.",
+    "NOTE: PROC LOGISTIC data=ST499.EXITNUMS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
